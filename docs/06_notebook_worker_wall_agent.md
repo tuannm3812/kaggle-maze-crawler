@@ -55,8 +55,9 @@ The first worker submission produced the strongest project signal so far,
 peaking around `1348` before settling lower. The three-row-ahead worker target
 underperformed at `1035.8`, and the two-row/high-reserve recovery reached
 `1105.0`. The miner line later created mines reliably but did not beat the
-worker or jump-BFS baselines. The current Worker V9 candidate therefore returns
-to Worker Version 2-style controls and changes only scout return timing.
+worker or jump-BFS baselines. Worker V9 tested faster scout return, but early
+second-account results were weak, so Worker V10 restores the Worker Version 2
+scout economy and moves the experiment to worker pathing.
 
 ## 6. Worker V9 Candidate
 
@@ -74,6 +75,24 @@ Worker V9 is a one-variable energy-conversion test:
 Run this on the second account first. The target is higher `TRANSFER_*` count
 and final factory energy without reducing worker utility or scout exploration
 too much.
+
+## 7. Worker V10 Candidate
+
+Worker V10 is a safer follow-up after Worker V9:
+
+| Setting | Worker V2 | Worker V9 | Worker V10 |
+| --- | ---: | ---: | ---: |
+| `MAX_ACTIVE_SCOUTS` | `1` | `1` | `1` |
+| `MAX_ACTIVE_WORKERS` | `1` | `1` | `1` |
+| `WORKER_BUILD_GAP` | `8` | `8` | `8` |
+| `WORKER_FRONT_OFFSET` | `2` | `2` | `2` |
+| `WORKER_MIN_FACTORY_ENERGY` | `650` | `650` | `650` |
+| `SCOUT_RETURN_ENERGY` | `75` | `60` | `75` |
+| worker wall removal | broad north-wall removal | broad north-wall removal | factory-lane gated |
+
+The target is fewer wasted `REMOVE_NORTH` actions without harming the blocked
+route survival that made Worker Version 2 strong. Run on the second account
+before promoting to the main account.
 
 Promote the worker line only if it beats both the jump-BFS Version 6 control
 and the Worker Version 2 benchmark on leaderboard episodes, or if replays show

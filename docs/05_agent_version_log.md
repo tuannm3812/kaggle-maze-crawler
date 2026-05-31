@@ -30,6 +30,7 @@ All worker versions inherit the Jump-BFS V6 factory/scout core unless noted.
 | Worker wall V6 | `3_maze_crawler_worker_wall_agent.ipynb` | 1105.0 | 1 | 1 | factory row `+2` | `8` | `750` | off | recovered over V4 but below V2 |
 | Worker wall V7 candidate | `3_maze_crawler_worker_wall_agent.ipynb` | pending | 2 | 1 | factory row `+2` | `8` | `750` | gap `> 12`, energy `>= 900` | tests energy/tiebreak losses |
 | Worker wall V9 candidate | `3_maze_crawler_worker_wall_agent.ipynb` | pending | 1 | 1 | factory row `+2` | `8` | `650` | off | Worker V2-style control with scout return lowered from `75` to `60` |
+| Worker wall V10 candidate | `3_maze_crawler_worker_wall_agent.ipynb` | pending | 1 | 1 | factory row `+2` | `8` | `650` | off | restores scout return to `75` and removes north walls only near the factory lane |
 
 ### 2.3 Miner Hybrid Agents
 
@@ -128,6 +129,11 @@ After the miner branch failed to approach Worker Version 2 or Jump-BFS Version
 6, the next competitive experiment returns to the worker family. Worker V9 uses
 the Worker Version 2 configuration as the control and lowers only
 `SCOUT_RETURN_ENERGY` from `75` to `60` to test faster energy conversion.
+
+Worker V9's early second-account score was weak, so Worker V10 restores
+`SCOUT_RETURN_ENERGY = 75` and moves the experiment to worker pathing. It keeps
+Worker Version 2 timing and spends `REMOVE_NORTH` only when the worker is near
+the factory column and target band, reducing off-route 100-energy wall edits.
 
 ## 4. Next Evaluation
 
