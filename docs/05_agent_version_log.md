@@ -32,6 +32,7 @@ All worker versions inherit the Jump-BFS V6 factory/scout core unless noted.
 | Worker wall V9 candidate | `3_maze_crawler_worker_wall_agent.ipynb` | pending | 1 | 1 | factory row `+2` | `8` | `650` | off | Worker V2-style control with scout return lowered from `75` to `60` |
 | Worker wall V10 candidate | `3_maze_crawler_worker_wall_agent.ipynb` | pending | 1 | 1 | factory row `+2` | `8` | `650` | off | restores scout return to `75` and removes north walls only near the factory lane |
 | Worker wall V11 candidate | `3_maze_crawler_worker_wall_agent.ipynb` | pending | 1 | 1 | factory row `+2` | `8` | `650` | off | restores Worker V2-style broad wall removal with scout return at `75` |
+| Worker wall V12 candidate | `3_maze_crawler_worker_wall_agent.ipynb` | pending | 1 | 1 | factory row `+2` | `8` | `650` | off | strict early Worker V2-style restore; removes second-scout scaffolding |
 
 ### 2.3 Miner Hybrid Agents
 
@@ -140,6 +141,11 @@ Worker V10 improved over V9 but still remained well below Worker Version 2.
 Worker V11 therefore removes the V10 pathing gate and restores the broad
 Worker Version 2-style `REMOVE_NORTH` behavior. Treat it as a baseline recovery
 run before adding new mechanics.
+
+Worker V11 still underperformed. Worker V12 restores the worker/scout support
+and `main.py` export cells from the early worker baseline commit, removing the
+later second-scout constants, second-scout spawn helper, and extra factory
+spawn branch. This is a diagnostic restore before trying new policy ideas.
 
 ## 4. Next Evaluation
 

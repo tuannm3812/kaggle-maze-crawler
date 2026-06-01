@@ -48,6 +48,7 @@ logic, leaderboard observations, and experiment decisions.
 | Worker wall-removal Version 9 candidate | pending | Returns to Worker V2 controls and tests faster scout return. |
 | Worker wall-removal Version 10 candidate | pending | Restores scout return and gates worker wall removal to the factory lane. |
 | Worker wall-removal Version 11 candidate | pending | Baseline recovery: restores broad Worker V2-style wall removal. |
+| Worker wall-removal Version 12 candidate | pending | Strict early Worker V2-style restore with second-scout scaffolding removed. |
 | Miner hybrid Version 1 | `1029.6` | Gated miner idea submitted, but reviewed replays showed no miner builds yet. |
 | Miner hybrid Version 2 candidate | pending | Adds remembered mining nodes to make miner builds observable. |
 | Miner hybrid Version 3 candidate | pending | Second-account timing test with lower miner build gates. |

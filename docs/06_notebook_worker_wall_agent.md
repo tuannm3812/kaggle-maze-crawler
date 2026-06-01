@@ -57,8 +57,9 @@ underperformed at `1035.8`, and the two-row/high-reserve recovery reached
 `1105.0`. The miner line later created mines reliably but did not beat the
 worker or jump-BFS baselines. Worker V9 tested faster scout return, but early
 second-account results were weak. Worker V10 restored scout economy and tested
-targeted wall removal, but it still trailed the benchmark. Worker V11 therefore
-resets closer to Worker Version 2 by restoring broad worker wall removal.
+targeted wall removal, but it still trailed the benchmark. Worker V11 restored
+broad worker wall removal, but still did not recover. Worker V12 is therefore a
+stricter restore of the early Worker Version 2-style code path.
 
 ## 6. Worker V9 Candidate
 
@@ -112,6 +113,25 @@ Worker V11 is a baseline recovery run:
 Run this before introducing another new mechanic. If it fails to recover toward
 Worker Version 2, inspect replays for implementation drift rather than adding
 more policy complexity.
+
+## 9. Worker V12 Candidate
+
+Worker V12 restores the worker/scout support and `main.py` export cells from the
+early worker baseline commit.
+
+| Setting | Worker V2 | Worker V11 | Worker V12 |
+| --- | ---: | ---: | ---: |
+| `MAX_ACTIVE_SCOUTS` | `1` | `1` | `1` |
+| `MAX_ACTIVE_WORKERS` | `1` | `1` | `1` |
+| `WORKER_BUILD_GAP` | `8` | `8` | `8` |
+| `WORKER_FRONT_OFFSET` | `2` | `2` | `2` |
+| `WORKER_MIN_FACTORY_ENERGY` | `650` | `650` | `650` |
+| `SCOUT_RETURN_ENERGY` | `75` | `75` | `75` |
+| second-scout scaffolding | absent | present but inactive | absent |
+| factory spawn order | scout, worker, move | scout, worker, extra scout branch, move | scout, worker, move |
+
+Run this on the second account first. If it recovers toward Worker Version 2,
+use Worker V12 as the new baseline for future one-variable experiments.
 
 Promote the worker line only if it beats both the jump-BFS Version 6 control
 and the Worker Version 2 benchmark on leaderboard episodes, or if replays show

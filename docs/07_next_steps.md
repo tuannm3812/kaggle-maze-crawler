@@ -13,7 +13,8 @@ is below the known worker controls. The latest visible scores show:
 | Worker wall Version 8 | around `1104.8` | second-scout gate has not beaten controls |
 | Worker wall Version 9 candidate | around `968.5` on second account | faster scout return is underperforming |
 | Worker wall Version 10 candidate | around `1041.1` on second account | better than V9, still below controls |
-| Worker wall Version 11 candidate | pending | restores broad Worker V2-style wall removal |
+| Worker wall Version 11 candidate | around `987.7` on second account | broad removal restore did not recover |
+| Worker wall Version 12 candidate | pending | strict early Worker V2-style restore |
 | Miner hybrid Version 1 | around `1029.6` | score came without any miner build in reviewed replays |
 | Miner hybrid Version 2 candidate | pending | remembers visible mining nodes and widens miner routing |
 | Miner hybrid Version 3 candidate | pending | lowers miner gap/energy gates for second-account behavior test |
@@ -63,6 +64,7 @@ Prefer one-variable changes so leaderboard movement is interpretable.
 | Worker V9 | Restore Worker V2 controls and lower `SCOUT_RETURN_ENERGY` to `60`. | Worker V2 is the best branch; faster scout transfer may improve tiebreak energy. | Scouts may return too early and reduce vision. |
 | Worker V10 | Restore `SCOUT_RETURN_ENERGY = 75` and gate `REMOVE_NORTH` to the factory lane. | Keeps Worker V2 economy while reducing off-route worker spend. | Worker may skip a useful side-wall removal. |
 | Worker V11 | Restore broad Worker V2-style `REMOVE_NORTH` with `SCOUT_RETURN_ENERGY = 75`. | Checks whether V9/V10 drift, not the worker idea, caused the drop. | May repeat Worker V2 rather than improve it. |
+| Worker V12 | Restore the early worker baseline cells, removing second-scout scaffolding and extra spawn branch. | Tests implementation drift before another policy idea. | If it still fails, the exact Kaggle V2 artifact may differ from repo history or Elo noise may dominate. |
 
 ## 4. Submit/Wait Rule
 
@@ -77,12 +79,13 @@ Submit a new version only when at least one of these is true:
 If the latest tracked submissions would both become speculative variants, wait.
 Keep a strong known worker submission active while testing new ideas.
 
-Worker V11 should be judged as a baseline recovery run:
+Worker V12 should be judged as a strict baseline recovery run:
 
-1. score should recover above Worker V9 and Worker V10;
-2. broad `REMOVE_NORTH` should help blocked starts again;
-3. scout exploration should remain stable with `SCOUT_RETURN_ENERGY = 75`;
-4. if V11 remains far below Worker V2, compare replay behavior for drift;
+1. score should recover above Worker V10 and Worker V11;
+2. no second-scout constants or extra scout branch should remain;
+3. broad `REMOVE_NORTH` should help blocked starts again;
+4. if V12 remains far below Worker V2, recover the exact Kaggle V2 artifact or
+   compare replays for implementation drift;
 5. only promote to the main account if it approaches Worker V2 or clearly beats
    Jump-BFS V6.
 
