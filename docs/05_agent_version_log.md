@@ -31,6 +31,7 @@ All worker versions inherit the Jump-BFS V6 factory/scout core unless noted.
 | Worker wall V7 candidate | `3_maze_crawler_worker_wall_agent.ipynb` | pending | 2 | 1 | factory row `+2` | `8` | `750` | gap `> 12`, energy `>= 900` | tests energy/tiebreak losses |
 | Worker wall V9 candidate | `3_maze_crawler_worker_wall_agent.ipynb` | pending | 1 | 1 | factory row `+2` | `8` | `650` | off | Worker V2-style control with scout return lowered from `75` to `60` |
 | Worker wall V10 candidate | `3_maze_crawler_worker_wall_agent.ipynb` | pending | 1 | 1 | factory row `+2` | `8` | `650` | off | restores scout return to `75` and removes north walls only near the factory lane |
+| Worker wall V11 candidate | `3_maze_crawler_worker_wall_agent.ipynb` | pending | 1 | 1 | factory row `+2` | `8` | `650` | off | restores Worker V2-style broad wall removal with scout return at `75` |
 
 ### 2.3 Miner Hybrid Agents
 
@@ -134,6 +135,11 @@ Worker V9's early second-account score was weak, so Worker V10 restores
 `SCOUT_RETURN_ENERGY = 75` and moves the experiment to worker pathing. It keeps
 Worker Version 2 timing and spends `REMOVE_NORTH` only when the worker is near
 the factory column and target band, reducing off-route 100-energy wall edits.
+
+Worker V10 improved over V9 but still remained well below Worker Version 2.
+Worker V11 therefore removes the V10 pathing gate and restores the broad
+Worker Version 2-style `REMOVE_NORTH` behavior. Treat it as a baseline recovery
+run before adding new mechanics.
 
 ## 4. Next Evaluation
 

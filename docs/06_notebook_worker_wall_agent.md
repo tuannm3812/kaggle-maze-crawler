@@ -56,8 +56,9 @@ peaking around `1348` before settling lower. The three-row-ahead worker target
 underperformed at `1035.8`, and the two-row/high-reserve recovery reached
 `1105.0`. The miner line later created mines reliably but did not beat the
 worker or jump-BFS baselines. Worker V9 tested faster scout return, but early
-second-account results were weak, so Worker V10 restores the Worker Version 2
-scout economy and moves the experiment to worker pathing.
+second-account results were weak. Worker V10 restored scout economy and tested
+targeted wall removal, but it still trailed the benchmark. Worker V11 therefore
+resets closer to Worker Version 2 by restoring broad worker wall removal.
 
 ## 6. Worker V9 Candidate
 
@@ -93,6 +94,24 @@ Worker V10 is a safer follow-up after Worker V9:
 The target is fewer wasted `REMOVE_NORTH` actions without harming the blocked
 route survival that made Worker Version 2 strong. Run on the second account
 before promoting to the main account.
+
+## 8. Worker V11 Candidate
+
+Worker V11 is a baseline recovery run:
+
+| Setting | Worker V2 | Worker V10 | Worker V11 |
+| --- | ---: | ---: | ---: |
+| `MAX_ACTIVE_SCOUTS` | `1` | `1` | `1` |
+| `MAX_ACTIVE_WORKERS` | `1` | `1` | `1` |
+| `WORKER_BUILD_GAP` | `8` | `8` | `8` |
+| `WORKER_FRONT_OFFSET` | `2` | `2` | `2` |
+| `WORKER_MIN_FACTORY_ENERGY` | `650` | `650` | `650` |
+| `SCOUT_RETURN_ENERGY` | `75` | `75` | `75` |
+| worker wall removal | broad north-wall removal | factory-lane gated | broad north-wall removal |
+
+Run this before introducing another new mechanic. If it fails to recover toward
+Worker Version 2, inspect replays for implementation drift rather than adding
+more policy complexity.
 
 Promote the worker line only if it beats both the jump-BFS Version 6 control
 and the Worker Version 2 benchmark on leaderboard episodes, or if replays show

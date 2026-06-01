@@ -12,7 +12,8 @@ is below the known worker controls. The latest visible scores show:
 | Worker wall Version 6 | around `1141.5` | better than V4/V8, below V2 |
 | Worker wall Version 8 | around `1104.8` | second-scout gate has not beaten controls |
 | Worker wall Version 9 candidate | around `968.5` on second account | faster scout return is underperforming |
-| Worker wall Version 10 candidate | pending | restores scout return and tests targeted worker wall removal |
+| Worker wall Version 10 candidate | around `1041.1` on second account | better than V9, still below controls |
+| Worker wall Version 11 candidate | pending | restores broad Worker V2-style wall removal |
 | Miner hybrid Version 1 | around `1029.6` | score came without any miner build in reviewed replays |
 | Miner hybrid Version 2 candidate | pending | remembers visible mining nodes and widens miner routing |
 | Miner hybrid Version 3 candidate | pending | lowers miner gap/energy gates for second-account behavior test |
@@ -61,6 +62,7 @@ Prefer one-variable changes so leaderboard movement is interpretable.
 | Worker action V9 | Remove north walls only when the target row is near factory path. | Reduces wasted `REMOVE_*` cost. | More logic may miss useful openings. |
 | Worker V9 | Restore Worker V2 controls and lower `SCOUT_RETURN_ENERGY` to `60`. | Worker V2 is the best branch; faster scout transfer may improve tiebreak energy. | Scouts may return too early and reduce vision. |
 | Worker V10 | Restore `SCOUT_RETURN_ENERGY = 75` and gate `REMOVE_NORTH` to the factory lane. | Keeps Worker V2 economy while reducing off-route worker spend. | Worker may skip a useful side-wall removal. |
+| Worker V11 | Restore broad Worker V2-style `REMOVE_NORTH` with `SCOUT_RETURN_ENERGY = 75`. | Checks whether V9/V10 drift, not the worker idea, caused the drop. | May repeat Worker V2 rather than improve it. |
 
 ## 4. Submit/Wait Rule
 
@@ -75,13 +77,14 @@ Submit a new version only when at least one of these is true:
 If the latest tracked submissions would both become speculative variants, wait.
 Keep a strong known worker submission active while testing new ideas.
 
-Worker V10 should be judged against Worker V2 before main-account promotion:
+Worker V11 should be judged as a baseline recovery run:
 
-1. `SCOUT_RETURN_ENERGY = 75` restores exploration relative to Worker V9;
-2. `REMOVE_NORTH` count falls without increasing factory scroll deaths;
-3. factory pathing through blocked starts remains close to Worker V2;
-4. final factory energy improves or remains stable;
-5. only then compare public score against Worker V2 and Jump-BFS V6.
+1. score should recover above Worker V9 and Worker V10;
+2. broad `REMOVE_NORTH` should help blocked starts again;
+3. scout exploration should remain stable with `SCOUT_RETURN_ENERGY = 75`;
+4. if V11 remains far below Worker V2, compare replay behavior for drift;
+5. only promote to the main account if it approaches Worker V2 or clearly beats
+   Jump-BFS V6.
 
 ## 5. Documentation Updates After Each Run
 
