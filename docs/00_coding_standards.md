@@ -142,3 +142,12 @@ Do not commit:
 
 Commit lightweight artifacts only when they directly support written analysis,
 such as curated docs, small diagrams, or notebook summaries.
+
+## 8. Kaggle Submission Method
+
+This competition scores a packaged agent submission
+(`main.py`/`submission.tar.gz`), not a notebook run — the
+packaged-artifact exception in the shared
+`coding-standards/coding_standards.md` (§11) in the GitHub root applies
+here. Keep following the existing submission checklist in this doc (compile,
+smoke test, version log) before every submit.
