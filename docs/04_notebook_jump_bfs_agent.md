@@ -67,7 +67,7 @@ live in their own notebook. Detailed version history is tracked in
 | Section | Role |
 | --- | --- |
 | 1. Algorithm Summary | explains the upgraded strategy |
-| 2. Setup | installs/imports Kaggle Environments |
+| 2. Setup | holds the settings; installs Kaggle Environments when simulations are on |
 | 3. Agent Helpers | defines wall memory, robot, and coordinate helpers |
 | 4. Factory Jump-Preferred BFS | implements `agent_v1` |
 | 5. Agent V1 Simulation | runs factory-only replay |
@@ -77,7 +77,7 @@ live in their own notebook. Detailed version history is tracked in
 | 9. Verify Generated Files | mirrors and checks `submission.py` |
 | 10. Batch Evaluation | optional paired-seed local evaluation |
 | 11. Submit To The Leaderboard | describes Kaggle submission |
-| 12. Next Improvements | lists next policy upgrades |
+| 12. Findings, Decision And Next Step | closes the notebook |
 
 ## 6. Current Limitations
 

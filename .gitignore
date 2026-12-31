@@ -10,3 +10,5 @@ data/
 logs/
 replays/
 recovered/
+.env
+outputs/

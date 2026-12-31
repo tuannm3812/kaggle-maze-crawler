@@ -7,7 +7,7 @@
 ![Workflow](https://img.shields.io/badge/Workflow-Notebook--first-455A64)
 ![Agent](https://img.shields.io/badge/Agent-Rule--based%20BFS-6A1B9A)
 ![Best Public Score](https://img.shields.io/badge/Best%20public%20score-~1348-2E7D32)
-![Status](https://img.shields.io/badge/Status-Active%20experimentation-F9A825)
+![Status](https://img.shields.io/badge/Status-Competition%20ended-546E7A)
 
 Notebook-first workspace for
 [Kaggle Maze Crawler](https://www.kaggle.com/competitions/maze-crawler), a
