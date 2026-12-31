@@ -15,7 +15,7 @@ Project-specific rules and deliberate overrides: @docs/00_coding_standards.md
 
 ## Current state
 
-The competition is over and the agents are frozen. Best agent: Worker V2, around `1289.6` with a peak around `1348` (`docs/07_next_steps.md`).
+The competition is over and the agents are frozen. Highest public score: Worker V2, around `1289.6` with a peak around `1348` (`docs/07_next_steps.md`).
 
 ## Open risks
 
