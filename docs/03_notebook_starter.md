@@ -6,15 +6,16 @@ Notebook: [`../notebooks/1_maze_crawler_starter.ipynb`](../notebooks/1_maze_craw
 
 ## 2. Purpose
 
-This notebook is the source of truth for the starter agent. It runs simple
-simulations, renders Kaggle replays, and generates the submission artifacts.
+This notebook is the source of truth for the starter agent. It can run simple
+simulations and render Kaggle replays, and it generates the submission
+artifacts.
 
 ## 3. Sections
 
 | Section | Role |
 | --- | --- |
 | 1. Crawl Getting Started | explains the two baseline policies |
-| 2. Setup | installs/imports Kaggle Environments |
+| 2. Setup | holds the settings; installs Kaggle Environments when simulations are on |
 | 3. Agent Helpers | defines wall, robot, and coordinate helpers |
 | 4. Factory Bug Move | implements `agent_v1` |
 | 5. Agent V1 Simulation | runs factory-only replay |
@@ -23,7 +24,7 @@ simulations, renders Kaggle replays, and generates the submission artifacts.
 | 8. Generate Submission Files | writes `main.py` |
 | 9. Verify Generated Files | mirrors and checks `submission.py` |
 | 10. Submit To The Leaderboard | describes Kaggle submission |
-| 11. Next Improvements | lists next policy upgrades |
+| 11. Findings, Decision And Next Step | closes the notebook |
 
 Visual context and Pilkwang's diagrams are kept in
 [`02_eda_insights.md`](02_eda_insights.md), not in the submission notebook.

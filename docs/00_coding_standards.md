@@ -1,153 +1,44 @@
 # Coding Standards
 
-## 1. Repository Scope
+This project follows the master standard in `~/Documents/GitHub/coding-standards/` (`coding_standards.md`, `notebook_standard.md` and `git_standard.md`). This file holds only what is specific to Maze Crawler. Applied on 31 December 2026, against the 27 December 2026 version of the standard.
 
-This repository is notebook-first. The Kaggle notebook is the executable
-source of truth; generated `main.py` and `submission.py` files are notebook
-outputs and should not be committed.
+## 1. Names
 
-Keep the root small:
+The project started before the current naming rules, so its files keep their names, as the master standard asks (§2):
 
-- `notebooks/` for runnable Kaggle workflows.
-- `docs/` for coding standards, competition instructions, insights, and
-  notebook notes.
-- `README.md` for the high-level project overview.
+- notebooks use one digit, such as `1_maze_crawler_starter.ipynb`;
+- docs use two digits, `00` to `09`;
+- `05_agent_version_log.md` holds both the experiments and the submissions;
+- each runnable notebook has its own note in `docs/`.
 
-Avoid adding local-only folders such as `data/`, `models/`, `outputs/`,
-`configs/`, or `scripts/` unless the project moves away from Kaggle execution.
+## 2. Generated agent files
 
-## 2. Notebook Naming
+- Each notebook writes its own `main.py` and `submission.py`. Git ignores both.
+- The `%%writefile main.py` cell must stand alone. It cannot use notebook variables or local modules.
+- For that reason agent constants stay in the agent cells and in the `%%writefile` cell, not in the settings cell. This is a deliberate exception to the notebook standard (§3). The settings cell holds only what controls the notebook.
+- A change to an agent goes in both copies.
+- The verification cell compiles both files and checks that they match.
 
-Use numbered, stable notebook names:
+## 3. Running a notebook
 
-1. `1_maze_crawler_starter.ipynb`
-2. `2_maze_crawler_jump_bfs_agent.ipynb`
-3. `3_maze_crawler_worker_wall_agent.ipynb`
-4. `4_maze_crawler_miner_hybrid_agent.ipynb`
+- By default a notebook runs offline and only generates and checks the submission files.
+- `RUN_SIMULATIONS = True` installs `kaggle-environments` and renders replays. It needs the internet.
+- `RUN_BATCH_EVALUATION = True` also plays `EVAL_SEEDS` games per agent. It needs `RUN_SIMULATIONS`.
+- `NOTEBOOK_VERSION` currently names the agent version in the version log. Set it to the new Kaggle version before a push.
 
-Each runnable notebook should generate its own `main.py` and `submission.py`.
-Do not split submission generation into a separate notebook unless Kaggle
-submission flow changes.
+## 4. Submission method
 
-## 3. Code Style
+The competition scores a packaged agent (`main.py`), not a notebook run. This is the packaged-artifact exception in the master standard (§11). Before a submission, run the verification cell, play one smoke game and update the version log.
 
-Follow PEP 8 for Python code:
+## 5. Replays and visuals
 
-- Use 4 spaces for indentation.
-- Keep lines to 79 characters or fewer where practical.
-- Prefer readable list/dict comprehensions, f-strings, and small helper
-  functions when they clarify intent.
-- Add type hints for reusable functions when the type is clear.
-- Group imports in this order:
-  1. Standard library
-  2. Third-party libraries
-  3. Local modules
-- Separate import groups with a blank line.
+- Kaggle replays are the main evidence for agent behavior. Raw replay files stay out of git.
+- Use the diagram images only when the figure dataset is attached.
 
-Use Google-style docstrings for reusable functions:
+## 6. Project setup
 
-```python
-def wall_at(obs: Any, config: Any, col: int, row: int) -> int:
-    """Return the known wall bitfield at a cell.
+The master standard asks active projects for a `pyproject.toml` and a lock file. The competition is over, so this project has neither. Add them if work restarts. Until then, lint with the shared rules:
 
-    Args:
-        obs: Current Maze Crawler observation.
-        config: Environment configuration.
-        col: Cell column.
-        row: Cell row.
-
-    Returns:
-        Wall bitfield for the requested cell.
-    """
+```bash
+ruff check --isolated --select E4,E7,E9,F,I --per-file-ignores '*.ipynb:E402' .
 ```
-
-Add short inline comments only when they explain why a decision was made.
-Avoid comments that restate what the code already says.
-
-## 4. Notebook Style
-
-Each notebook should include:
-
-- a clear title cell;
-- numbered Markdown sections using `1.`, `2.`, `3.`, etc.;
-- a short purpose statement near the top;
-- a setup section for Kaggle package/runtime requirements;
-- a small configuration block near the top for tunable values such as seed and
-  render size;
-- Kaggle path auto-detection for optional datasets and figures;
-- simulation cells that render replays when `crawl` is available;
-- artifact-writing cells for generated `main.py` and `submission.py`;
-- verification cells that compile generated files and assert they match.
-
-Prefer readable, self-contained notebook code over imports from local modules.
-Kaggle should be able to run the notebook after attaching only the competition
-data and optional figure inputs.
-
-When notebook code changes, clear outputs in the same commit before pushing.
-This keeps diffs reviewable and avoids committing large replay HTML. Kaggle is
-the trusted execution record, so local notebook output should be regenerated by
-rerunning the notebook on Kaggle.
-
-If notebook outputs are intentionally committed, document why in the commit or
-near the relevant notebook note. Docs-only changes do not require touching
-notebook outputs.
-
-Competition notebook code should be able to run inside Kaggle's runtime. If an
-installation is needed for simulation, keep it explicit in the setup section.
-Generated submission code should not depend on notebook-only variables.
-
-## 5. Visualization Style
-
-Maze Crawler visuals should help explain agent behavior:
-
-- Use Kaggle environment replays for primary simulation evidence.
-- Use optional diagram images only when the figure dataset is attached.
-- Prefer compact tables for action policies, risks, and planned improvements.
-- Keep chart titles short and analytical.
-- Do not add decorative plots that do not support a decision.
-
-## 6. Documentation Style
-
-Documentation should be written for a teammate reviewing the competition plan:
-
-- Use numbered sections.
-- Lead with objectives, constraints, and implications.
-- Include exact commands, notebook cells, and file paths where useful.
-- Link notebooks and docs with relative paths.
-- Keep broad narrative in `README.md`.
-- Keep detailed evidence in focused docs.
-
-Required docs:
-
-- `docs/README.md`: documentation index and reading order.
-- `docs/01_competition_instructions.md`: competition objective, constraints, and our
-  approach.
-- `docs/02_eda_insights.md`: observation schema, replay insights, and planned
-  analysis.
-- `docs/05_agent_version_log.md`: version scores, configuration comparison,
-  and lessons.
-- `docs/07_next_steps.md`: current action plan and evaluation checklist.
-- one notebook note per runnable notebook.
-
-## 7. Git Hygiene
-
-Do not commit:
-
-- raw Kaggle competition data;
-- generated `main.py` or `submission.py`;
-- Kaggle working directories;
-- local replay dumps unless they are curated docs evidence;
-- Python caches or notebook checkpoints;
-- ad hoc experiment outputs.
-
-Commit lightweight artifacts only when they directly support written analysis,
-such as curated docs, small diagrams, or notebook summaries.
-
-## 8. Kaggle Submission Method
-
-This competition scores a packaged agent submission
-(`main.py`/`submission.tar.gz`), not a notebook run — the
-packaged-artifact exception in the shared
-`coding-standards/coding_standards.md` (§11) in the GitHub root applies
-here. Keep following the existing submission checklist in this doc (compile,
-smoke test, version log) before every submit.
